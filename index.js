@@ -1,4 +1,8 @@
 export function percentile(sortedValues, p) {
+  if (!Number.isFinite(p) || p < 0 || p > 100) {
+    throw new RangeError("p must be a finite number between 0 and 100");
+  }
+
   if (sortedValues.length === 0) {
     return 0;
   }
@@ -102,6 +106,10 @@ export function checkBudget(measurements, budget) {
   const violations = [];
 
   for (const [metric, limit] of Object.entries(budget)) {
+    if (Number.isNaN(limit)) {
+      throw new TypeError(`Budget limit for "${metric}" must be a number`);
+    }
+
     const actual = measurements[metric];
 
     if (actual !== undefined && actual > limit) {
