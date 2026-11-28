@@ -55,6 +55,8 @@ expectType<string>(
 
 // Percentile
 expectType<number>(percentile([1, 2, 3], 50));
+const sortedValues = [1, 2, 3] as const;
+expectType<number>(percentile(sortedValues, 50));
 
 // Requires arguments
 expectError(measureRoute());
