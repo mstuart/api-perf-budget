@@ -196,4 +196,4 @@ console.log(percentile(values, 50));
 // => 5.5
 ```
 */
-export function percentile(sortedValues: number[], p: number): number;
+export function percentile(sortedValues: readonly number[], p: number): number;

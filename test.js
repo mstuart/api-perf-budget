@@ -52,6 +52,15 @@ test("percentile interpolates correctly for p99", (t) => {
   t.true(p99 <= 100);
 });
 
+test("percentile rejects values outside its documented range", (t) => {
+  for (const p of [-1, 101, Number.NaN, Number.POSITIVE_INFINITY]) {
+    t.throws(() => percentile([10, 20], p), {
+      instanceOf: RangeError,
+      message: "p must be a finite number between 0 and 100",
+    });
+  }
+});
+
 // DefineBudget
 
 test("defineBudget returns a copy of the budgets", (t) => {
@@ -289,6 +298,13 @@ test("checkBudget passes when exactly at limit", (t) => {
 
   const result = checkBudget(measurements, { p95: 200, p99: 500 });
   t.true(result.passed);
+});
+
+test("checkBudget rejects NaN limits instead of passing", (t) => {
+  t.throws(() => checkBudget({ p95: 250 }, { p95: Number.NaN }), {
+    instanceOf: TypeError,
+    message: 'Budget limit for "p95" must be a number',
+  });
 });
 
 test("checkBudget with empty budget passes", (t) => {
