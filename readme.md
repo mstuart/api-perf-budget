@@ -53,7 +53,7 @@ Define latency budgets for API routes.
 
 Type: `Record<string, {p50?, p75?, p90?, p95?, p99?}>`
 
-An object mapping route paths to their latency budgets in milliseconds.
+An object mapping route paths to their latency budgets in milliseconds. TypeScript retains the known route keys in the returned copy; use a `Record<string, Budget>` input for dynamically named routes.
 
 ### `measureRoute(url, options?)`
 
