@@ -1,19 +1,54 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="api-perf-budget — Define and enforce per-route latency budgets for Node.js APIs in CI" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="api-perf-budget — Define and enforce per-route latency budgets for Node.js APIs in CI"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Define and enforce per-route latency budgets for Node.js APIs in CI</strong></p>
+<p align="center">
+  <strong
+    >Define and enforce per-route latency budgets for Node.js APIs in CI</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/api-perf-budget/actions/workflows/main.yml"><img src="https://github.com/mstuart/api-perf-budget/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/api-perf-budget"><img src="https://img.shields.io/npm/v/api-perf-budget?label=npm" alt="npm"></a>
-  <a href="https://deepwiki.com/mstuart/api-perf-budget"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/api-perf-budget"><img src="https://socket.dev/api/badge/npm/package/api-perf-budget" alt="Socket"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node 20+">
+  <a
+    href="https://github.com/mstuart/api-perf-budget/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/api-perf-budget/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/api-perf-budget"
+    ><img
+      src="https://img.shields.io/npm/v/api-perf-budget?label=npm"
+      alt="npm"
+    ></a
+  >
+  <a href="https://deepwiki.com/mstuart/api-perf-budget"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/api-perf-budget"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/api-perf-budget"
+      alt="Socket"
+    ></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg"
+    alt="Node 20+"
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,22 +58,27 @@ npm install api-perf-budget
 ## Usage
 
 ```js
-import {defineBudget, measureRoute, checkBudget, formatResults} from 'api-perf-budget';
+import {
+  defineBudget,
+  measureRoute,
+  checkBudget,
+  formatResults,
+} from "api-perf-budget";
 
 // Define budgets
 const budgets = defineBudget({
-	'/api/users': {p95: 200, p99: 500},
-	'/api/checkout': {p95: 100},
+  "/api/users": { p95: 200, p99: 500 },
+  "/api/checkout": { p95: 100 },
 });
 
 // Measure a route
-const measurements = await measureRoute('http://localhost:3000/api/users', {
-	requests: 100,
-	concurrency: 10,
+const measurements = await measureRoute("http://localhost:3000/api/users", {
+  requests: 100,
+  concurrency: 10,
 });
 
 // Check against budget
-const result = checkBudget(measurements, budgets['/api/users']);
+const result = checkBudget(measurements, budgets["/api/users"]);
 console.log(result.passed);
 // => true
 ```

@@ -1,14 +1,16 @@
 import { expectError, expectType } from "tsd";
+import type {
+  Budget,
+  BudgetCheckResult,
+  Measurements,
+  Violation,
+} from "./index.js";
 import {
-  type Budget,
-  type BudgetCheckResult,
   checkBudget,
   defineBudget,
   formatResults,
-  type Measurements,
   measureRoute,
   percentile,
-  type Violation,
 } from "./index.js";
 
 // DefineBudget
