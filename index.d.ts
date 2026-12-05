@@ -110,9 +110,9 @@ const budgets = defineBudget({
 });
 ```
 */
-export function defineBudget(
-  budgets: Record<string, Budget>
-): Record<string, Budget>;
+export function defineBudget<Route extends string>(
+  budgets: Record<Route, Budget>
+): Record<Route, Budget>;
 
 /**
 Measure HTTP route latency by sending requests and collecting timing data.

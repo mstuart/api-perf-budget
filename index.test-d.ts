@@ -13,7 +13,12 @@ import {
 
 // DefineBudget
 const budgets = defineBudget({ "/api/users": { p95: 200, p99: 500 } });
-expectType<Record<string, Budget>>(budgets);
+expectType<Record<"/api/users", Budget>>(budgets);
+expectType<Budget>(budgets["/api/users"]);
+declare const knownRoute: keyof typeof budgets;
+expectType<"/api/users">(knownRoute);
+declare const dynamicBudgets: Record<string, Budget>;
+expectType<Record<string, Budget>>(defineBudget(dynamicBudgets));
 
 // MeasureRoute
 const measurements = await measureRoute("http://localhost:3000");
