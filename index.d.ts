@@ -162,7 +162,7 @@ export function checkBudget(
 /**
 Format route results as a human-readable report.
 
-@param routeResults - An object mapping route paths to their results.
+@param routeResults - An object mapping route paths to their results. Violation arrays may be readonly.
 @returns A formatted string report.
 
 @example
@@ -177,7 +177,14 @@ console.log(report);
 ```
 */
 export function formatResults(
-  routeResults: Record<string, RouteResult>
+  routeResults: Record<
+    string,
+    Omit<RouteResult, "result"> & {
+      readonly result: Omit<BudgetCheckResult, "violations"> & {
+        readonly violations: readonly Violation[];
+      };
+    }
+  >
 ): string;
 
 /**

@@ -156,7 +156,8 @@ Check measurements against a budget.
 
 Returns: `string`
 
-Format results as a human-readable report with pass/fail per route.
+Format results as a human-readable report with pass/fail per route. Readonly
+or frozen violation arrays are accepted without modification.
 
 ### `percentile(sortedValues, p)`
 
