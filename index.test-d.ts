@@ -59,6 +59,18 @@ expectType<string>(
     "/api/users": { budget: { p95: 200 }, measurements, result },
   })
 );
+const frozenViolations: readonly Violation[] = Object.freeze([
+  { actual: 250, limit: 200, metric: "p95" },
+]);
+expectType<string>(
+  formatResults({
+    "/api/users": {
+      budget: { p95: 200 },
+      measurements,
+      result: { passed: false, violations: frozenViolations },
+    },
+  })
+);
 
 // Percentile
 expectType<number>(percentile([1, 2, 3], 50));

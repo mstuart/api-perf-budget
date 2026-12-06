@@ -417,7 +417,7 @@ test("formatResults shows PASS for passing routes", (t) => {
   t.true(output.includes("PASS"));
 });
 
-test("formatResults shows FAIL and violations for failing routes", (t) => {
+test("formatResults shows FAIL and violations from a frozen violation array", (t) => {
   const routeResults = {
     "/api/slow": {
       budget: { p95: 200, p99: 500 },
@@ -435,17 +435,18 @@ test("formatResults shows FAIL and violations for failing routes", (t) => {
       },
       result: {
         passed: false,
-        violations: [
+        violations: Object.freeze([
           { actual: 250, limit: 200, metric: "p95" },
           { actual: 600, limit: 500, metric: "p99" },
-        ],
+        ]),
       },
     },
   };
 
   const output = formatResults(routeResults);
   t.true(output.includes("FAIL"));
-  t.true(output.includes("VIOLATION"));
+  t.true(output.includes("VIOLATION: p95 = 250.0ms (limit: 200ms)"));
+  t.true(output.includes("VIOLATION: p99 = 600.0ms (limit: 500ms)"));
 });
 
 test("formatResults includes header", (t) => {
