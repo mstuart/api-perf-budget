@@ -307,6 +307,15 @@ test("checkBudget rejects NaN limits instead of passing", (t) => {
   });
 });
 
+test("checkBudget rejects non-number and negative limits", (t) => {
+  for (const limit of ["200", null, undefined, -1, Number.NEGATIVE_INFINITY]) {
+    t.throws(() => checkBudget({ p95: 250 }, { p95: limit }), {
+      instanceOf: TypeError,
+      message: 'Budget limit for "p95" must be a number',
+    });
+  }
+});
+
 test("checkBudget with empty budget passes", (t) => {
   const measurements = {
     count: 100,

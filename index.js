@@ -106,7 +106,7 @@ export function checkBudget(measurements, budget) {
   const violations = [];
 
   for (const [metric, limit] of Object.entries(budget)) {
-    if (Number.isNaN(limit)) {
+    if (typeof limit !== "number" || Number.isNaN(limit) || limit < 0) {
       throw new TypeError(`Budget limit for "${metric}" must be a number`);
     }
 
