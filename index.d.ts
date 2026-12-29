@@ -139,7 +139,7 @@ export function measureRoute(
 ): Promise<Measurements>;
 
 /**
-Check measurements against a budget.
+Check measurements against a budget. Each budgeted metric must have a non-negative finite measurement.
 
 @param measurements - The measured latency data.
 @param budget - The budget limits to check against.

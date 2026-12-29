@@ -112,7 +112,13 @@ export function checkBudget(measurements, budget) {
 
     const actual = measurements[metric];
 
-    if (actual !== undefined && actual > limit) {
+    if (!Number.isFinite(actual) || actual < 0) {
+      throw new TypeError(
+        `Measurement for "${metric}" must be a non-negative finite number`
+      );
+    }
+
+    if (actual > limit) {
       violations.push({
         actual,
         limit,
