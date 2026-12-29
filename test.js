@@ -316,6 +316,26 @@ test("checkBudget rejects non-number and negative limits", (t) => {
   }
 });
 
+test("checkBudget rejects missing or unusable measurements for budgeted metrics", (t) => {
+  const budget = { p95: 200 };
+
+  for (const measurements of [
+    {},
+    { p95: Number.NaN },
+    { p95: Number.POSITIVE_INFINITY },
+    { p95: "150" },
+    { p95: null },
+    { p95: -1 },
+  ]) {
+    t.throws(() => checkBudget(measurements, budget), {
+      instanceOf: TypeError,
+      message: 'Measurement for "p95" must be a non-negative finite number',
+    });
+  }
+
+  t.true(checkBudget({ p95: 0 }, budget).passed);
+});
+
 test("checkBudget with empty budget passes", (t) => {
   const measurements = {
     count: 100,
