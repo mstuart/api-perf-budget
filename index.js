@@ -42,6 +42,8 @@ async function measureBatches(url, method, headers, body, count, concurrency) {
   return results;
 }
 
+const maximumArrayLength = 2 ** 32 - 1;
+
 export async function measureRoute(url, options = {}) {
   const {
     requests: requestCount = 100,
@@ -57,6 +59,12 @@ export async function measureRoute(url, options = {}) {
 
   if (!Number.isInteger(requestCount) || requestCount <= 0) {
     throw new TypeError("requests must be a positive integer");
+  }
+  if (requestCount > maximumArrayLength) {
+    throw new RangeError(`requests must be at most ${maximumArrayLength}`);
+  }
+  if (!Number.isSafeInteger(concurrency)) {
+    throw new RangeError("concurrency must be a safe integer");
   }
 
   const latencies = await measureBatches(

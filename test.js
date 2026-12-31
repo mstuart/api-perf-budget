@@ -164,6 +164,38 @@ test.serial(
   }
 );
 
+test.serial(
+  "measureRoute rejects unrepresentable counts before starting requests",
+  async (t) => {
+    const originalFetch = globalThis.fetch;
+    let started = false;
+    globalThis.fetch = () => {
+      started = true;
+      throw new Error("Measurement should be rejected before fetch");
+    };
+
+    try {
+      await t.throwsAsync(
+        measureRoute("https://example.test", {
+          concurrency: 1,
+          requests: 2 ** 32,
+        }),
+        { instanceOf: RangeError }
+      );
+      await t.throwsAsync(
+        measureRoute("https://example.test", {
+          concurrency: 2 ** 53,
+          requests: 1,
+        }),
+        { instanceOf: RangeError }
+      );
+      t.false(started);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  }
+);
+
 test("measureRoute handles POST method", async (t) => {
   const result = await measureRoute(TEST_URL, {
     body: JSON.stringify({ name: "test" }),

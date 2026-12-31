@@ -54,7 +54,7 @@ export interface MeasureRouteOptions {
 
   /**
 	Number of concurrent requests per batch.
-	Must be a positive integer.
+	Must be a positive safe integer.
 	@default 10
 	*/
   readonly concurrency?: number;
@@ -71,7 +71,7 @@ export interface MeasureRouteOptions {
   readonly method?: string;
   /**
 	Number of requests to send.
-	Must be a positive integer.
+	Must be a positive integer no greater than 4,294,967,295.
 	@default 100
 	*/
   readonly requests?: number;
